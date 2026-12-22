@@ -66,16 +66,17 @@ footer{background:var(--ink);color:#d9d2d6;padding:42px max(20px,4vw);font-size:
 footer b{color:#fff}
 .visit{background:#fff}.visit .lead{text-align:center;max-width:60ch;margin:0 auto 34px;color:#4a4146;font-size:18px}.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:1000px;margin:0 auto}.vbox{background:var(--blush);border-radius:16px;padding:30px}.vbox h3{margin:0 0 14px;font-size:22px}.vbox label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}.vbox input,.vbox textarea{width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff}.vbox .tel{font-size:30px;font-weight:700;color:var(--berry);text-decoration:none;display:block;margin:4px 0 14px}.vbox dl{margin:0}.vbox dt{font-weight:700;margin-top:14px}.vbox dd{margin:2px 0 0;color:#4a4146}.tbc{color:var(--berry);font-style:italic;font-size:14px}.thanks{display:none;background:#fff;border-radius:12px;padding:16px;margin-top:14px;font-weight:600}
 .note{max-width:1240px;margin:26px auto 0;font-size:13px;color:var(--mute);text-align:center}
-@media(max-width:760px){.vgrid{grid-template-columns:1fr}.hero,.about{grid-template-columns:1fr}.hero .pic{min-height:320px}.cats{grid-template-columns:1fr}.trust{grid-template-columns:1fr}nav{justify-content:flex-start;gap:16px}}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;max-width:1100px;margin:0 auto}.btile{display:flex;flex-direction:column;gap:4px;background:var(--blush);border-radius:14px;padding:24px;text-decoration:none}.btile:hover{background:#efdfe6}.btile small{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--berry);font-weight:700}.btile b{font-size:21px}.btile span{color:var(--mute);font-size:14px}.pol{max-width:760px;margin:0 auto}.pol p{margin:0 0 14px;color:#4a4146}.bpage,.wpage{max-width:1240px;margin:0 auto}.crumb{font-size:14px;color:var(--mute);margin:0 0 18px}.bpage h1,.wpage h1{font-size:clamp(32px,4vw,50px);margin:0 0 6px;letter-spacing:-.01em}.btag{color:var(--berry);font-weight:700;margin:0 0 14px}.btext{max-width:62ch;color:#4a4146;font-size:18px;margin:0 0 12px}.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}.wgrid #wbig{width:100%;border-radius:14px;background:var(--blush)}.thumbs{display:flex;gap:10px;margin-top:12px}.thumbs img{width:84px;height:104px;object-fit:cover;border-radius:8px;cursor:pointer;border:1.5px solid var(--line)}.pr.big{font-size:28px;margin:6px 0 16px}
+@media(max-width:760px){.wgrid{grid-template-columns:1fr}.vgrid{grid-template-columns:1fr}.hero,.about{grid-template-columns:1fr}.hero .pic{min-height:320px}.cats{grid-template-columns:1fr}.trust{grid-template-columns:1fr}nav{justify-content:flex-start;gap:16px}}
 </style></head><body>
 <div class="preview">Preview for review. Not the live shop. Photos and prices come from our old catalog file and still need checking. Items marked “to confirm” need Thea.</div>
 <div class="promo">Free shipping on orders over $150</div>
 <header>
  <a class="logo" href="#"><img src="logo.jpg" alt="Ms. Diva's Hair, for the diva in you"></a>
- <nav><a href="#shop">Synthetic</a><a href="#shop">Brands</a><a href="#cats">Human Hair</a><a href="#cats">Lace Front</a><a href="#cats">Monofilament</a><a href="#wigify">Try it on</a><a href="#visit">Visit us</a><a href="#help">Expert Help</a></nav>
+ <nav><a href="#shop">Synthetic</a><a href="#brands">Brands</a><a href="#cats">Human Hair</a><a href="#cats">Lace Front</a><a href="#cats">Monofilament</a><a href="#wigify">Try it on</a><a href="#visit">Visit us</a><a href="#help">Expert Help</a></nav>
  <a class="btn" href="#shop">Shop wigs</a>
 </header>
-<div class="hero">
+<div id="home"><div class="hero">
  <div class="txt">
   <h1>Hair for the <em>diva</em> in you.</h1>
   <p>Human hair wigs, lace fronts and monofilament styles. Real help from people who know hair, in Leesburg, Virginia.</p>
@@ -88,6 +89,10 @@ footer b{color:#fff}
  <div><b>Expert Advice</b><span>Ask us before you buy</span></div>
  <div><b>One-on-One Fittings</b><span>By appointment in Leesburg, VA</span></div>
 </div>
+<section id="brands" style="padding-bottom:20px">
+ <h2>Our brands</h2>
+ <div class="bgrid" id="bGrid"></div>
+</section>
 <section id="cats">
  <h2>Shop by type</h2>
  <div class="cats" id="catGrid"></div>
@@ -119,6 +124,14 @@ footer b{color:#fff}
  <p>Tell us what you want and what you like. We will point you to wigs that fit your face, your style and your budget.</p>
  <a class="btn berry" href="#visit">Contact us</a>
 </section>
+<section id="policies" style="background:var(--blush)">
+ <h2>Shipping and returns</h2>
+ <div class="pol">
+  <p><b>Shipping.</b> We ship across the country. Free USA shipping on orders over $150. <span class="tbc">Amount: to confirm</span></p>
+  <p><b>Returns.</b> All sales are final. <span class="tbc">Wording: to confirm</span></p>
+  <p><b>Fittings.</b> One-on-one, by appointment in Leesburg, Virginia. <a href="#visit">Ask for a visit</a>.</p>
+ </div>
+</section>
 <section class="visit" id="visit">
  <h2>Visit us in Leesburg</h2>
  <p class="lead">Come in, sit down, and try wigs on with someone who knows hair. Fittings are one-on-one and take about an hour. You never have to tell us why you are coming. Many people who visit are older, or are losing hair to medical treatment, and we take our time.</p>
@@ -147,10 +160,11 @@ footer b{color:#fff}
   </div>
  </div>
 </section>
+</div><main id="page" hidden></main>
 <footer>
  <div><b>Your Wig Shop</b><br>Ms. Diva's Hair<br>Leesburg, Virginia<br><a href="tel:+17032823796">703-282-3796</a><br><a href="mailto:diva@yourwigshop.com">diva@yourwigshop.com</a></div>
- <div><b>Brands</b><br>Raquel Welch<br>Estetica Designs<br>Ms. Diva's Hair<br>Envy Wigs<br>Gabor</div>
- <div><b>Help</b><br><a href="#visit">Visit us</a><br>Shipping<br>Returns<br><a href="#visit">Contact</a></div>
+ <div><b>Brands</b><br><a href="#/brand/raquel-welch">Raquel Welch</a><br><a href="#/brand/estetica-designs">Estetica Designs</a><br><a href="#/brand/ms-divas-hair">Ms. Diva's Hair</a><br><a href="#/brand/envy-wigs">Envy Wigs</a><br><a href="#/brand/gabor">Gabor</a></div>
+ <div><b>Help</b><br><a href="#visit">Visit us</a><br><a href="#policies">Shipping</a><br><a href="#policies">Returns</a><br><a href="#visit">Contact</a></div>
 </footer>
 <script>
 var P=[
@@ -166,7 +180,7 @@ var P=[
 ];
 var B="https://cdn.shopify.com/s/files/1/0145/7599/2918/products/";
 var Q=[{"t": "Tina", "ty": "", "p": 99, "i": ["https://static.wixstatic.com/media/96f548_cfdc58cf059042d18d018382ec0266bd~mv2.avif/v1/fit/w_500,h_500,q_90/file.webp"], "c": "", "br": "Ms. Diva's Hair"}, {"t": "Vada", "ty": "Human Hair", "p": 199, "i": ["https://static.wixstatic.com/media/96f548_fa710a4a03064f629849bf84f90933b7~mv2.webp/v1/fit/w_500,h_500,q_90/file.webp", "https://static.wixstatic.com/media/96f548_e88c85e54ace438ea913d432b1ecf4cb~mv2.png/v1/fit/w_500,h_500,q_90/file.png"], "c": "Silver grey bob, side part, glueless", "br": "Ms. Diva's Hair"}, {"t": "Rolly", "ty": "", "p": 299, "i": ["https://static.wixstatic.com/media/96f548_cc8a05adec8e44619ccc5cb9b296a0fa~mv2.webp/v1/fit/w_500,h_500,q_90/file.webp"], "c": "", "br": "Ms. Diva's Hair"}, {"t": "Michelle", "ty": "", "p": 399, "i": ["https://static.wixstatic.com/media/96f548_f9474c4da191461ca80d165b2c7b0659~mv2.webp/v1/fit/w_500,h_500,q_90/file.webp"], "c": "Salt and pepper bob", "br": "Ms. Diva's Hair"}, {"t": "Sienna", "ty": "", "p": 869, "i": ["https://static.wixstatic.com/media/96f548_c659460d76ff42c79dd82c4950c2f649~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"], "c": "", "br": "Ms. Diva's Hair"}, {"t": "Emmeline", "ty": "Human Hair", "p": 2199, "i": ["https://static.wixstatic.com/media/96f548_cc02be1877c44f7399c2593f9ad809a3~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg", "https://static.wixstatic.com/media/96f548_0d760fd0ffee48e7b2214e6cfe436296~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"], "c": "Remi human hair, mono top, layered bob", "br": "Ms. Diva's Hair"}, {"t": "Nicole", "ty": "Human Hair", "p": 2699, "i": ["https://static.wixstatic.com/media/96f548_7c184cbc2dad4a158bc29b4fcef0db05~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg", "https://static.wixstatic.com/media/96f548_e7f09c11237c4ddea8f4055fd95349cb~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"], "c": "Remi human hair, front lace line, face-framing layers", "br": "Ms. Diva's Hair"}];
-var ALL=Q.concat(P.map(function(x){return {t:x.t,ty:x.ty,p:x.p,c:x.c,br:"Estetica Designs",i:x.i.map(function(k){return B+k})}}));
+var ALL=Q.concat(P.map(function(x){return {t:x.t,ty:x.ty,p:x.p,c:x.c,br:"Estetica Designs",b:x.b,i:x.i.map(function(k){return B+k})}}));
 function money(n){return "$"+n.toLocaleString("en-US")}
 document.getElementById("heroPic").style.backgroundImage="url("+B+P[0].i[0]+")";
 var cats=[["Human Hair",P[1]],["Lace Front",P[2]],["Monofilament",P[8]]];
@@ -177,10 +191,45 @@ var f=document.getElementById("filters"),g=document.getElementById("grid");
 function draw(t){f.innerHTML=types.map(function(x){return '<button class="'+(x==t?"on":"")+'" data-t="'+x+'">'+x+'</button>'}).join("");
  var shown=ALL.filter(function(x){return t=="All"||x.ty==t||x.br==t});
  if(!shown.length){g.innerHTML='<p style="grid-column:1/-1;text-align:center;color:#6b6168;padding:40px 0">'+t+' wigs are coming soon.</p>';return}
- g.innerHTML=shown.map(function(x){return '<a class="card" href="#"><div class="ph"><img loading="lazy" src="'+x.i[0]+'" alt="'+x.t+' wig by '+x.br+'">'+(x.i[1]?'<img loading="lazy" src="'+x.i[1]+'" alt="">':'')+'</div><div class="br">'+x.br+(x.br==brands[2]?' · our own line':'')+'</div><h3>'+x.t+'</h3><div class="tg">'+x.c+'</div><div class="pr">'+money(x.p)+'</div></a>'}).join("")}
+ g.innerHTML=shown.map(function(x){return '<a class="card" href="#/wig/'+slugOf(x)+'"><div class="ph"><img loading="lazy" src="'+x.i[0]+'" alt="'+x.t+' wig by '+x.br+'">'+(x.i[1]?'<img loading="lazy" src="'+x.i[1]+'" alt="">':'')+'</div><div class="br">'+x.br+(x.br==brands[2]?' · our own line':'')+'</div><h3>'+x.t+'</h3><div class="tg">'+x.c+'</div><div class="pr">'+money(x.p)+'</div></a>'}).join("")}
 f.addEventListener("click",function(e){var t=e.target.getAttribute("data-t");if(t)draw(t)});
 document.getElementById("catGrid").addEventListener("click",function(e){var a=e.target.closest(".cat");if(a)draw(a.getAttribute("data-f"))});
 draw("All");
+var TBC=' <span class="tbc">to confirm</span>';
+var BI={
+"Ms. Diva's Hair":{tag:"Our own line",slug:"ms-divas-hair",text:["Ms. Diva's Hair is our own line. Every wig is custom made to our specifications.","We visited wig manufacturers in China in person to find the right maker, so we know how your wig is made and who makes it."]},
+"Estetica Designs":{tag:"Human hair styles",slug:"estetica-designs",text:["Human hair wigs with monofilament tops, lace front lines and hand-tied backs.","The styles shown here come from our old catalog file. We are checking which ones we still carry."+TBC]},
+"Raquel Welch":{tag:"Brand",slug:"raquel-welch",text:["We carry Raquel Welch wigs. Styles are being added to this page."+TBC,"Call us and we will help you find the right one."]},
+"Envy Wigs":{tag:"Brand",slug:"envy-wigs",text:["We carry Envy wigs. Styles are being added to this page."+TBC,"Call us and we will help you find the right one."]},
+"Gabor":{tag:"Brand",slug:"gabor",text:["We carry Gabor wigs. Styles are being added to this page."+TBC,"Call us and we will help you find the right one."]}
+};
+function slugOf(x){return x.t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")}
+function cardHTML(x){return '<a class="card" href="#/wig/'+slugOf(x)+'"><div class="ph"><img loading="lazy" src="'+x.i[0]+'" alt="'+x.t+' wig by '+x.br+'">'+(x.i[1]?'<img loading="lazy" src="'+x.i[1]+'" alt="">':'')+'</div><div class="br">'+x.br+'</div><h3>'+x.t+'</h3><div class="tg">'+x.c+'</div><div class="pr">'+money(x.p)+'</div></a>'}
+document.getElementById("bGrid").innerHTML=brands.map(function(b){var n=ALL.filter(function(x){return x.br==b}).length;var i=BI[b];return '<a class="btile" href="#/brand/'+i.slug+'"><small>'+i.tag+'</small><b>'+b+'</b><span>'+(n?n+(n==1?" style":" styles"):"Styles coming soon")+'</span></a>'}).join("");
+var home=document.getElementById("home"),page=document.getElementById("page");
+function brandLinks(skip){return brands.filter(function(b){return b!=skip}).map(function(b){return '<a href="#/brand/'+BI[b].slug+'">'+b+'</a>'}).join(" · ")}
+function route(){
+ var h=location.hash||"";
+ var m=h.match(/^#\/(brand|wig)\/([a-z0-9-]+)$/);
+ if(!m){page.hidden=true;home.hidden=false;document.title="Your Wig Shop | Hair for the diva in you";
+  if(h.length>1){var el=document.getElementById(h.slice(1));if(el)el.scrollIntoView()}
+  return}
+ var html="",title="";
+ if(m[1]=="brand"){
+  var b=brands.filter(function(k){return BI[k].slug==m[2]})[0];
+  if(b){var i=BI[b],list=ALL.filter(function(x){return x.br==b});title=b+" wigs";
+   html='<section class="bpage"><p class="crumb"><a href="#">Home</a> / <a href="#brands">Brands</a> / '+b+'</p><h1>'+b+'</h1><p class="btag">'+i.tag+'</p>'+i.text.map(function(p){return '<p class="btext">'+p+'</p>'}).join("")+'<p class="row" style="margin:20px 0 34px"><a class="btn berry" href="#visit">Ask for a fitting</a><a class="btn ghost" href="tel:+17032823796">Call 703-282-3796</a></p><div class="grid">'+(list.length?list.map(cardHTML).join(""):'<p style="grid-column:1/-1;color:#6d6468">Styles coming soon. Call us and we will help you choose.</p>')+'</div><p class="note">Other brands: '+brandLinks(b)+'</p></section>'}
+ }else{
+  var w=ALL.filter(function(x){return slugOf(x)==m[2]})[0];
+  if(w){title=w.t+" wig by "+w.br;var more=ALL.filter(function(x){return x.br==w.br&&x!==w}).slice(0,4);
+   html='<section class="wpage"><p class="crumb"><a href="#">Home</a> / <a href="#/brand/'+BI[w.br].slug+'">'+w.br+'</a> / '+w.t+'</p><div class="wgrid"><div><img id="wbig" src="'+w.i[0]+'" alt="'+w.t+' wig by '+w.br+'">'+(w.i.length>1?'<div class="thumbs">'+w.i.map(function(u){return '<img class="thumb" src="'+u+'" alt="">'}).join("")+'</div>':'')+'</div><div><p class="br">'+w.br+(w.br==brands[2]?' · our own line':'')+'</p><h1>'+w.t+'</h1><p class="pr big">'+money(w.p)+'</p>'+(w.ty?'<p><b>Type:</b> '+w.ty+'</p>':'')+(w.c?'<p><b>Cap and style:</b> '+w.c+'</p>':'')+'<p>'+(w.b||"Ask us about color, cap size and fit. Fittings are one-on-one.")+'</p><p class="row" style="margin:22px 0"><a class="btn berry" href="#visit">Ask for a fitting</a><a class="btn ghost" href="#wigify">Try it on</a><a class="btn ghost" href="tel:+17032823796">Call 703-282-3796</a></p><p class="note" style="text-align:left;margin:0">All sales are final.'+TBC+' Checkout comes with the real shop. For now, call us to order.</p></div></div>'+(more.length?'<h2 style="margin-top:56px">More from '+w.br+'</h2><div class="grid">'+more.map(cardHTML).join("")+'</div>':'')+'</section>'}
+ }
+ if(!html){html='<section class="bpage"><h1>We could not find that page</h1><p class="btext"><a href="#">Back to the shop</a></p></section>';title="Page not found"}
+ page.innerHTML=html;page.hidden=false;home.hidden=true;document.title=title+" | Your Wig Shop";window.scrollTo(0,0);
+ var big=document.getElementById("wbig");
+ Array.prototype.forEach.call(page.querySelectorAll(".thumb"),function(t){t.onclick=function(){big.src=t.src}});
+}
+window.addEventListener("hashchange",route);route();
 document.getElementById("vform").addEventListener("submit",function(e){e.preventDefault();document.getElementById("vthanks").style.display="block"});
 </script>
 </body></html>
