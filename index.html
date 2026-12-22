@@ -90,10 +90,10 @@ footer b{color:#fff}
  <div class="cats" id="catGrid"></div>
 </section>
 <section id="shop" style="padding-top:20px">
- <h2>Best sellers</h2>
+ <h2>Our wigs</h2>
  <div class="filters" id="filters"></div>
  <div class="grid" id="grid"></div>
- <p class="note">Wigs shown are from the Estetica Designs collection. More brands to come.</p>
+ <p class="note">Ms. Diva's Hair items come from the current shop. Estetica Designs items come from the old catalog file. Photos and prices still need checking.</p>
 </section>
 <section class="about">
  <div><img class="logo2" src="logo.jpg" alt=""></div>
@@ -126,14 +126,16 @@ var P=[
 {t:"Holland",ty:"Monofilament",p:374,i:["Holland_M.jpg?v=1604078076","Holland_B.jpg?v=1604078076"],b:"A blunt, wavy bob with full bangs. Easy to wear.",c:"Monofilament"}
 ];
 var B="https://cdn.shopify.com/s/files/1/0145/7599/2918/products/";
+var Q=[{"t": "Tina", "ty": "", "p": 99, "i": ["https://static.wixstatic.com/media/96f548_cfdc58cf059042d18d018382ec0266bd~mv2.avif/v1/fit/w_500,h_500,q_90/file.webp"], "c": "Our everyday wig", "br": "Ms. Diva's Hair"}, {"t": "Vada", "ty": "Human Hair", "p": 199, "i": ["https://static.wixstatic.com/media/96f548_fa710a4a03064f629849bf84f90933b7~mv2.webp/v1/fit/w_500,h_500,q_90/file.webp", "https://static.wixstatic.com/media/96f548_e88c85e54ace438ea913d432b1ecf4cb~mv2.png/v1/fit/w_500,h_500,q_90/file.png"], "c": "Silver grey bob, side part, glueless", "br": "Ms. Diva's Hair"}, {"t": "Rolly", "ty": "", "p": 299, "i": ["https://static.wixstatic.com/media/96f548_cc8a05adec8e44619ccc5cb9b296a0fa~mv2.webp/v1/fit/w_500,h_500,q_90/file.webp"], "c": "", "br": "Ms. Diva's Hair"}, {"t": "Michelle", "ty": "", "p": 399, "i": ["https://static.wixstatic.com/media/96f548_f9474c4da191461ca80d165b2c7b0659~mv2.webp/v1/fit/w_500,h_500,q_90/file.webp"], "c": "Salt and pepper bob", "br": "Ms. Diva's Hair"}, {"t": "Sienna", "ty": "", "p": 869, "i": ["https://static.wixstatic.com/media/96f548_c659460d76ff42c79dd82c4950c2f649~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"], "c": "", "br": "Ms. Diva's Hair"}, {"t": "Emmeline", "ty": "Human Hair", "p": 2199, "i": ["https://static.wixstatic.com/media/96f548_cc02be1877c44f7399c2593f9ad809a3~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg", "https://static.wixstatic.com/media/96f548_0d760fd0ffee48e7b2214e6cfe436296~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"], "c": "Remi human hair, mono top, layered bob", "br": "Ms. Diva's Hair"}, {"t": "Nicole", "ty": "Human Hair", "p": 2699, "i": ["https://static.wixstatic.com/media/96f548_7c184cbc2dad4a158bc29b4fcef0db05~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg", "https://static.wixstatic.com/media/96f548_e7f09c11237c4ddea8f4055fd95349cb~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"], "c": "Remi human hair, front lace line, face-framing layers", "br": "Ms. Diva's Hair"}];
+var ALL=Q.concat(P.map(function(x){return {t:x.t,ty:x.ty,p:x.p,c:x.c,br:"Estetica Designs",i:x.i.map(function(k){return B+k})}}));
 function money(n){return "$"+n.toLocaleString("en-US")}
 document.getElementById("heroPic").style.backgroundImage="url("+B+P[0].i[0]+")";
 var cats=[["Human Hair",P[1]],["Lace Front",P[2]],["Monofilament",P[8]]];
 document.getElementById("catGrid").innerHTML=cats.map(function(c){var n=P.filter(function(x){return x.ty==c[0]}).length;return '<a class="cat" href="#shop" data-f="'+c[0]+'" style="background-image:url('+B+c[1].i[0]+')"><span>'+c[0]+'<small>'+n+(n==1?' style':' styles')+'</small></span></a>'}).join("");
-var types=["All"].concat(cats.map(function(c){return c[0]}));
+var types=["All","Ms. Diva's Hair","Estetica Designs"].concat(cats.map(function(c){return c[0]}));
 var f=document.getElementById("filters"),g=document.getElementById("grid");
 function draw(t){f.innerHTML=types.map(function(x){return '<button class="'+(x==t?"on":"")+'" data-t="'+x+'">'+x+'</button>'}).join("");
- g.innerHTML=P.filter(function(x){return t=="All"||x.ty==t}).map(function(x){return '<a class="card" href="#"><div class="ph"><img loading="lazy" src="'+B+x.i[0]+'" alt="'+x.t+'"><img loading="lazy" src="'+B+x.i[1]+'" alt=""></div><div class="br">Estetica Designs</div><h3>'+x.t+'</h3><div class="tg">'+x.c+'</div><div class="pr">'+money(x.p)+'</div></a>'}).join("")}
+ g.innerHTML=ALL.filter(function(x){return t=="All"||x.ty==t||x.br==t}).map(function(x){return '<a class="card" href="#"><div class="ph"><img loading="lazy" src="'+x.i[0]+'" alt="'+x.t+'">'+(x.i[1]?'<img loading="lazy" src="'+x.i[1]+'" alt="">':'')+'</div><div class="br">'+x.br+'</div><h3>'+x.t+'</h3><div class="tg">'+x.c+'</div><div class="pr">'+money(x.p)+'</div></a>'}).join("")}
 f.addEventListener("click",function(e){var t=e.target.getAttribute("data-t");if(t)draw(t)});
 document.getElementById("catGrid").addEventListener("click",function(e){var a=e.target.closest(".cat");if(a)draw(a.getAttribute("data-f"))});
 draw("All");
