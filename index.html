@@ -128,7 +128,7 @@ var P=[
 var B="https://cdn.shopify.com/s/files/1/0145/7599/2918/products/";
 function money(n){return "$"+n.toLocaleString("en-US")}
 document.getElementById("heroPic").style.backgroundImage="url("+B+P[0].i[0]+")";
-var cats=[["Human Hair",P[1]],["Lace Front",P[8]],["Monofilament",P[9]]];
+var cats=[["Human Hair",P[1]],["Lace Front",P[2]],["Monofilament",P[8]]];
 document.getElementById("catGrid").innerHTML=cats.map(function(c){var n=P.filter(function(x){return x.ty==c[0]}).length;return '<a class="cat" href="#shop" data-f="'+c[0]+'" style="background-image:url('+B+c[1].i[0]+')"><span>'+c[0]+'<small>'+n+' styles</small></span></a>'}).join("");
 var types=["All"].concat(cats.map(function(c){return c[0]}));
 var f=document.getElementById("filters"),g=document.getElementById("grid");
