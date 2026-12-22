@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Wig Shop | Hair for the diva in you</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#212121;--berry:#b0306a;--berry-d:#8f2455;--plum:#4a1d5c;--blush:#f7eef1;--line:#ece3e7;--red:#c0272d;--mute:#6d6468}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 Figtree,system-ui,sans-serif;color:var(--ink);background:#fff}
+a{color:inherit}
+img{max-width:100%;display:block}
+.preview{background:var(--plum);color:#fff;text-align:center;font-size:13px;padding:7px 12px}
+.promo{background:var(--blush);text-align:center;font-size:14px;padding:9px 12px;color:var(--plum);font-weight:600}
+header{display:flex;align-items:center;gap:28px;padding:14px max(20px,4vw);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo img{height:86px;width:auto}
+nav{display:flex;gap:26px;flex:1;justify-content:center;flex-wrap:wrap;font-weight:500}
+nav a{text-decoration:none;padding:6px 0}
+nav a:hover{color:var(--berry)}
+nav a.sale{color:var(--berry)}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:13px 30px;border-radius:50px;font-weight:600;font-size:15px;border:0;cursor:pointer}
+.btn:hover{background:var(--berry)}
+.btn.berry{background:var(--berry)}.btn.berry:hover{background:var(--berry-d)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.hero{display:grid;grid-template-columns:1fr 1fr;background:var(--blush);min-height:480px}
+.hero .txt{padding:60px max(20px,5vw);display:flex;flex-direction:column;justify-content:center;gap:18px}
+.hero h1{font-size:clamp(34px,4.6vw,58px);line-height:1.05;margin:0;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--berry)}
+.hero p{font-size:18px;color:#4a4146;max-width:44ch;margin:0}
+.hero .pic{background:#e9dce2 center/cover}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.trust{background:var(--ink);color:#fff;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding:30px 20px;gap:16px}
+.trust b{display:block;font-size:20px}
+.trust span{font-size:14px;opacity:.8}
+section{padding:64px max(20px,4vw)}
+h2{font-size:clamp(28px,3.4vw,42px);text-align:center;margin:0 0 34px;letter-spacing:-.01em}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1100px;margin:0 auto}
+.cat{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#e9dce2 center/cover;text-decoration:none;color:#fff;display:flex;align-items:flex-end}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(33,33,33,.72))}
+.cat span{position:relative;z-index:1;padding:22px;font-size:22px;font-weight:700}
+.cat small{display:block;font-weight:500;font-size:14px;opacity:.9}
+.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 0 28px}
+.filters button{font:inherit;font-weight:600;font-size:14px;padding:9px 20px;border-radius:50px;border:1.5px solid var(--line);background:#fff;cursor:pointer}
+.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px;max-width:1240px;margin:0 auto}
+.card{text-decoration:none;display:block}
+.card .ph{aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--blush);position:relative}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:opacity .25s}
+.card .ph img+img{position:absolute;inset:0;opacity:0}
+.card:hover .ph img+img{opacity:1}
+.card .br{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:12px 0 2px}
+.card h3{margin:0;font-size:18px}
+.card .tg{font-size:13px;color:var(--mute);margin:3px 0}
+.card .pr{font-weight:700;margin-top:4px}
+.about{background:var(--blush);display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.about .logo2{max-width:360px;margin:0 auto}
+.about h2{text-align:left}
+.about p{max-width:52ch;color:#4a4146}
+.help{text-align:center}
+.help p{max-width:56ch;margin:0 auto 24px;color:#4a4146}
+footer{background:var(--ink);color:#d9d2d6;padding:42px max(20px,4vw);font-size:14px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer b{color:#fff}
+.note{max-width:1240px;margin:26px auto 0;font-size:13px;color:var(--mute);text-align:center}
+@media(max-width:760px){.hero,.about{grid-template-columns:1fr}.hero .pic{min-height:320px}.cats{grid-template-columns:1fr}.trust{grid-template-columns:1fr}nav{justify-content:flex-start;gap:16px}}
+</style></head><body>
+<div class="preview">Preview for review. Not the live shop. Photos and prices come from our old catalog file and still need checking.</div>
+<div class="promo">Free shipping on orders over $150</div>
+<header>
+ <a class="logo" href="#"><img src="logo.jpg" alt="Ms. Diva's Hair, for the diva in you"></a>
+ <nav><a href="#shop">Wigs</a><a href="#cats">Human Hair</a><a href="#cats">Lace Front</a><a href="#cats">Monofilament</a><a href="#help">Expert Help</a><a class="sale" href="#">Sale</a></nav>
+ <a class="btn" href="#shop">Shop wigs</a>
+</header>
+<div class="hero">
+ <div class="txt">
+  <h1>Hair for the <em>diva</em> in you.</h1>
+  <p>Human hair wigs, lace fronts and monofilament styles. Real help from people who know hair, in Leesburg, Virginia.</p>
+  <div class="row"><a class="btn berry" href="#shop">Shop best sellers</a><a class="btn ghost" href="#help">Ask an expert</a></div>
+ </div>
+ <div class="pic" id="heroPic"></div>
+</div>
+<div class="trust">
+ <div><b>Free USA Shipping</b><span>On orders over $150</span></div>
+ <div><b>Expert Advice</b><span>Ask us before you buy</span></div>
+ <div><b>Easy Returns</b><span>Terms to be confirmed</span></div>
+</div>
+<section id="cats">
+ <h2>Shop by type</h2>
+ <div class="cats" id="catGrid"></div>
+</section>
+<section id="shop" style="padding-top:20px">
+ <h2>Best sellers</h2>
+ <div class="filters" id="filters"></div>
+ <div class="grid" id="grid"></div>
+ <p class="note">Wigs shown are from the Estetica Designs collection. More brands to come.</p>
+</section>
+<section class="about">
+ <div><img class="logo2" src="logo.jpg" alt=""></div>
+ <div>
+  <h2>Ms. Diva's Hair</h2>
+  <p>A wig is more than a purchase. It is how you walk into the room. We help you find the cut, the color and the fit that feel like you.</p>
+  <p>Visit us in Leesburg, Virginia, or order from home. We ship across the country.</p>
+ </div>
+</section>
+<section class="help" id="help">
+ <h2>Not sure where to start?</h2>
+ <p>Tell us what you want and what you like. We will point you to wigs that fit your face, your style and your budget.</p>
+ <a class="btn berry" href="#">Contact us</a>
+</section>
+<footer>
+ <div><b>Your Wig Shop</b><br>Ms. Diva's Hair<br>Leesburg, Virginia</div>
+ <div><b>Shop</b><br>Human hair<br>Lace front<br>Monofilament</div>
+ <div><b>Help</b><br>Shipping<br>Returns<br>Contact</div>
+</footer>
+<script>
+var P=[
+{t:"Angelina",ty:"Human Hair",p:1332,i:["2503-thickbox_default.jpg?v=1604266789","2504-cart_Sidejpg.jpg?v=1604272361"],b:"Our most popular. Long, breathable layers below the shoulder.",c:"Mono top, machine back"},
+{t:"Victoria",ty:"Human Hair",p:1739,i:["3719-thickbox_default.jpg?v=1604285991","3718-thickbox_default.jpg?v=1604285991"],b:"Long, smooth remi hair with a full lace front.",c:"Full lace front, mono top"},
+{t:"Victoria Lace Front Line",ty:"Lace Front",p:1739,i:["3721-thickbox_default.jpg?v=1604286131","3722-thickbox_default.jpg?v=1604286131"],b:"Long straight layers with a hand-tied lace front line.",c:"Lace front line, hand-tied back"},
+{t:"Treasure",ty:"Human Hair",p:1778,i:["2518-thickbox_default.jpg?v=1604286303","2519-thickbox_default.jpg?v=1604286303"],b:"Simple and sleek. Long, straight and layered.",c:"French part mono top, hand-tied back"},
+{t:"Chanel",ty:"Human Hair",p:1422,i:["2509-thickbox_default.jpg?v=1604285655","2774-thickbox_default.jpg?v=1604285655"],b:"Shoulder length with face-framing layers and bangs.",c:"Mono top, machine back"},
+{t:"Isabel",ty:"Human Hair",p:1368,i:["Isabel_M.jpg?v=1604279197","Isabel_B.jpg?v=1604279197"],b:"Long, loose spiral curls. Sultry and full of charisma.",c:"French part mono top"},
+{t:"Celine",ty:"Human Hair",p:1278,i:["Celine_M.jpg?v=1604277880","Celine_M2.jpg?v=1604277880"],b:"A classic mid-length layered cut with natural movement.",c:"Mono top, hand-tied back"},
+{t:"Celine Lace Front Line",ty:"Lace Front",p:1278,i:["Celine_FrontLaceLine_M.jpg?v=1604276785","Celine_FrontLaceLine_B.jpg?v=1604276786"],b:"The same Celine cut with a lace front line.",c:"Lace front line, hand-tied back"},
+{t:"Brook",ty:"Lace Front",p:1051,i:["Brook_M.jpg?v=1604273102","Brook_B.jpg?v=1604273102"],b:"Medium length with side-swept bangs that frame the face.",c:"Lace front line, mono top"},
+{t:"Holland",ty:"Monofilament",p:374,i:["Holland_M.jpg?v=1604078076","Holland_B.jpg?v=1604078076"],b:"A blunt, wavy bob with full bangs. Easy to wear.",c:"Monofilament"}
+];
+var B="https://cdn.shopify.com/s/files/1/0145/7599/2918/products/";
+function money(n){return "$"+n.toLocaleString("en-US")}
+document.getElementById("heroPic").style.backgroundImage="url("+B+P[0].i[0]+")";
+var cats=[["Human Hair",P[1]],["Lace Front",P[8]],["Monofilament",P[9]]];
+document.getElementById("catGrid").innerHTML=cats.map(function(c){var n=P.filter(function(x){return x.ty==c[0]}).length;return '<a class="cat" href="#shop" data-f="'+c[0]+'" style="background-image:url('+B+c[1].i[0]+')"><span>'+c[0]+'<small>'+n+' styles</small></span></a>'}).join("");
+var types=["All"].concat(cats.map(function(c){return c[0]}));
+var f=document.getElementById("filters"),g=document.getElementById("grid");
+function draw(t){f.innerHTML=types.map(function(x){return '<button class="'+(x==t?"on":"")+'" data-t="'+x+'">'+x+'</button>'}).join("");
+ g.innerHTML=P.filter(function(x){return t=="All"||x.ty==t}).map(function(x){return '<a class="card" href="#"><div class="ph"><img loading="lazy" src="'+B+x.i[0]+'" alt="'+x.t+'"><img loading="lazy" src="'+B+x.i[1]+'" alt=""></div><div class="br">Estetica Designs</div><h3>'+x.t+'</h3><div class="tg">'+x.c+'</div><div class="pr">'+money(x.p)+'</div></a>'}).join("")}
+f.addEventListener("click",function(e){var t=e.target.getAttribute("data-t");if(t)draw(t)});
+document.getElementById("catGrid").addEventListener("click",function(e){var a=e.target.closest(".cat");if(a)draw(a.getAttribute("data-f"))});
+draw("All");
+</script>
+</body></html>
