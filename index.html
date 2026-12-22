@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Your Wig Shop | Hair for the diva in you</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Your Wig Shop in Leesburg, Virginia. Human hair, lace front and monofilament wigs, one-on-one fittings by appointment, and shipping nationwide.">
+<meta name="description" content="Your Wig Shop in Leesburg, Virginia. Custom-made Ms. Diva's Hair wigs plus Raquel Welch, Estetica Designs, Envy and Gabor. One-on-one fittings by appointment, and shipping nationwide.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Your Wig Shop (Ms. Diva's Hair)","telephone":"+1-703-282-3796","email":"diva@yourwigshop.com","address":{"@type":"PostalAddress","addressLocality":"Leesburg","addressRegion":"VA","addressCountry":"US"},"areaServed":"United States"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -96,7 +96,7 @@ footer b{color:#fff}
  <h2>Our wigs</h2>
  <div class="filters" id="filters"></div>
  <div class="grid" id="grid"></div>
- <p class="note">Ms. Diva's Hair items come from the current shop. Estetica Designs items come from the old catalog file. Photos and prices still need checking.</p>
+ <p class="note">Ms. Diva's Hair is our own brand, custom made to our specifications. Its items come from the current shop. Estetica Designs items come from the old catalog file. Photos and prices still need checking.</p>
 </section>
 <section id="wigify" style="padding-top:20px">
  <h2>Try it on</h2>
@@ -107,7 +107,8 @@ footer b{color:#fff}
  <div><img class="logo2" src="logo.jpg" alt=""></div>
  <div>
   <h2>Ms. Diva's Hair</h2>
-  <p>A wig is more than a purchase. It is how you walk into the room. We help you find the cut, the color and the fit that feel like you.</p>
+  <p>Ms. Diva's Hair is our own line. Every wig is custom made to our specifications, so you get the cut, the color and the fit we would want for ourselves.</p>
+  <p>A wig is more than a purchase. It is how you walk into the room. We help you find the one that feels like you.</p>
   <p>Visit us in Leesburg, Virginia, by appointment, or order from home. We ship across the country.</p>
   <p><a class="btn ghost" href="#visit">Plan a visit</a></p>
  </div>
@@ -175,7 +176,7 @@ var f=document.getElementById("filters"),g=document.getElementById("grid");
 function draw(t){f.innerHTML=types.map(function(x){return '<button class="'+(x==t?"on":"")+'" data-t="'+x+'">'+x+'</button>'}).join("");
  var shown=ALL.filter(function(x){return t=="All"||x.ty==t||x.br==t});
  if(!shown.length){g.innerHTML='<p style="grid-column:1/-1;text-align:center;color:#6b6168;padding:40px 0">'+t+' wigs are coming soon.</p>';return}
- g.innerHTML=shown.map(function(x){return '<a class="card" href="#"><div class="ph"><img loading="lazy" src="'+x.i[0]+'" alt="'+x.t+' wig by '+x.br+'">'+(x.i[1]?'<img loading="lazy" src="'+x.i[1]+'" alt="">':'')+'</div><div class="br">'+x.br+'</div><h3>'+x.t+'</h3><div class="tg">'+x.c+'</div><div class="pr">'+money(x.p)+'</div></a>'}).join("")}
+ g.innerHTML=shown.map(function(x){return '<a class="card" href="#"><div class="ph"><img loading="lazy" src="'+x.i[0]+'" alt="'+x.t+' wig by '+x.br+'">'+(x.i[1]?'<img loading="lazy" src="'+x.i[1]+'" alt="">':'')+'</div><div class="br">'+x.br+(x.br==brands[2]?' · our own line':'')+'</div><h3>'+x.t+'</h3><div class="tg">'+x.c+'</div><div class="pr">'+money(x.p)+'</div></a>'}).join("")}
 f.addEventListener("click",function(e){var t=e.target.getAttribute("data-t");if(t)draw(t)});
 document.getElementById("catGrid").addEventListener("click",function(e){var a=e.target.closest(".cat");if(a)draw(a.getAttribute("data-f"))});
 draw("All");
