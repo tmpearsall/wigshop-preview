@@ -69,7 +69,7 @@ footer b{color:#fff}
 <div class="promo">Free shipping on orders over $150</div>
 <header>
  <a class="logo" href="#"><img src="logo.jpg" alt="Ms. Diva's Hair, for the diva in you"></a>
- <nav><a href="#shop">Synthetic</a><a href="#cats">Human Hair</a><a href="#cats">Lace Front</a><a href="#cats">Monofilament</a><a href="#wigify">Try it on</a><a href="#help">Expert Help</a></nav>
+ <nav><a href="#shop">Synthetic</a><a href="#shop">Brands</a><a href="#cats">Human Hair</a><a href="#cats">Lace Front</a><a href="#cats">Monofilament</a><a href="#wigify">Try it on</a><a href="#help">Expert Help</a></nav>
  <a class="btn" href="#shop">Shop wigs</a>
 </header>
 <div class="hero">
@@ -115,7 +115,7 @@ footer b{color:#fff}
 </section>
 <footer>
  <div><b>Your Wig Shop</b><br>Ms. Diva's Hair<br>Leesburg, Virginia</div>
- <div><b>Shop</b><br>Human hair<br>Lace front<br>Monofilament</div>
+ <div><b>Brands</b><br>Raquel Welch<br>Estetica Designs<br>Ms. Diva's Hair<br>Envy Wigs<br>Gabor</div>
  <div><b>Help</b><br>Shipping<br>Returns<br>Contact</div>
 </footer>
 <script>
@@ -137,10 +137,13 @@ function money(n){return "$"+n.toLocaleString("en-US")}
 document.getElementById("heroPic").style.backgroundImage="url("+B+P[0].i[0]+")";
 var cats=[["Human Hair",P[1]],["Lace Front",P[2]],["Monofilament",P[8]]];
 document.getElementById("catGrid").innerHTML=cats.map(function(c){var n=P.filter(function(x){return x.ty==c[0]}).length;return '<a class="cat" href="#shop" data-f="'+c[0]+'" style="background-image:url('+B+c[1].i[0]+')"><span>'+c[0]+'<small>'+n+(n==1?' style':' styles')+'</small></span></a>'}).join("");
-var types=["All","Ms. Diva's Hair","Estetica Designs"].concat(cats.map(function(c){return c[0]}));
+var brands=["Raquel Welch","Estetica Designs","Ms. Diva's Hair","Envy Wigs","Gabor"];
+var types=["All"].concat(brands).concat(cats.map(function(c){return c[0]}));
 var f=document.getElementById("filters"),g=document.getElementById("grid");
 function draw(t){f.innerHTML=types.map(function(x){return '<button class="'+(x==t?"on":"")+'" data-t="'+x+'">'+x+'</button>'}).join("");
- g.innerHTML=ALL.filter(function(x){return t=="All"||x.ty==t||x.br==t}).map(function(x){return '<a class="card" href="#"><div class="ph"><img loading="lazy" src="'+x.i[0]+'" alt="'+x.t+'">'+(x.i[1]?'<img loading="lazy" src="'+x.i[1]+'" alt="">':'')+'</div><div class="br">'+x.br+'</div><h3>'+x.t+'</h3><div class="tg">'+x.c+'</div><div class="pr">'+money(x.p)+'</div></a>'}).join("")}
+ var shown=ALL.filter(function(x){return t=="All"||x.ty==t||x.br==t});
+ if(!shown.length){g.innerHTML='<p style="grid-column:1/-1;text-align:center;color:#6b6168;padding:40px 0">'+t+' wigs are coming soon.</p>';return}
+ g.innerHTML=shown.map(function(x){return '<a class="card" href="#"><div class="ph"><img loading="lazy" src="'+x.i[0]+'" alt="'+x.t+'">'+(x.i[1]?'<img loading="lazy" src="'+x.i[1]+'" alt="">':'')+'</div><div class="br">'+x.br+'</div><h3>'+x.t+'</h3><div class="tg">'+x.c+'</div><div class="pr">'+money(x.p)+'</div></a>'}).join("")}
 f.addEventListener("click",function(e){var t=e.target.getAttribute("data-t");if(t)draw(t)});
 document.getElementById("catGrid").addEventListener("click",function(e){var a=e.target.closest(".cat");if(a)draw(a.getAttribute("data-f"))});
 draw("All");
